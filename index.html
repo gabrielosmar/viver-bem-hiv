@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apoio ao tratamento do HIV em Imperatriz-MA. Informações sobre remédios, direitos e serviços de saúde." />
+  <title>Viver Bem — HIV em Imperatriz</title>
+
+  <!-- Preconnect for Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Design Tokens ── */
+    :root {
+      --verde:      #00875A;
+      --verde-claro:#E6F5EE;
+      --azul:       #1565C0;
+      --azul-claro: #E3EEF9;
+      --laranja:    #E65100;
+      --laranja-claro: #FFF3E0;
+      --vermelho:   #C62828;
+      --vermelho-claro: #FFEBEE;
+      --cinza-escuro: #1A1A2E;
+      --cinza-texto: #333344;
+      --cinza-medio: #6B7280;
+      --cinza-borda: #DDE1E7;
+      --bg:         #F7F9FC;
+      --branco:     #FFFFFF;
+      --sombra:     0 2px 12px rgba(0,0,0,.08);
+      --radius:     16px;
+      --radius-sm:  10px;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: var(--bg);
+      color: var(--cinza-texto);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Typography ── */
+    h1, h2, h3 { font-family: 'Nunito', sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.6rem; font-weight: 800; }
+    h2 { font-size: 1.25rem; font-weight: 700; }
+    h3 { font-size: 1.05rem; font-weight: 700; }
+    p  { line-height: 1.65; font-size: 0.97rem; }
+
+    /* ── Layout ── */
+    .container { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+
+    /* ── Header / Hero ── */
+    .header {
+      background: linear-gradient(135deg, #005C3A 0%, #008F5D 60%, #00B377 100%);
+      color: var(--branco);
+      padding: 28px 20px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -10%; right: -10%;
+      height: 60px;
+      background: var(--bg);
+      border-radius: 50% 50% 0 0 / 100%;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .logo { font-family: 'Nunito', sans-serif; font-size: 1.3rem; font-weight: 800; letter-spacing: -.5px; }
+    .logo span { opacity: .7; font-weight: 400; }
+    .badge-sigiloso {
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      letter-spacing: .4px;
+    }
+    .hero-emoji { font-size: 2.6rem; margin-bottom: 10px; display: block; }
+    .header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    .header p  { font-size: 0.93rem; opacity: .88; margin-bottom: 0; }
+
+    /* ── Nav Pills ── */
+    .nav-wrap {
+      background: var(--branco);
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid var(--cinza-borda);
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      padding: 10px 0;
+      margin-top: 24px;
+    }
+    .nav-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 16px;
+      scrollbar-width: none;
+    }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1.5px solid var(--cinza-borda);
+      border-radius: 20px;
+      padding: 7px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cinza-medio);
+      cursor: pointer;
+      white-space: nowrap;
+      scroll-snap-align: start;
+      transition: all .2s;
+      text-decoration: none;
+    }
+    .nav-pill.active, .nav-pill:hover {
+      background: var(--verde);
+      border-color: var(--verde);
+      color: var(--branco);
+    }
+    .nav-pill .ni { font-size: 1rem; }
+
+    /* ── Sections ── */
+    section { padding: 28px 0; }
+    section:not(:last-child) { border-bottom: 1px solid var(--cinza-borda); }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .section-icon {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .ic-verde  { background: var(--verde-claro);  }
+    .ic-azul   { background: var(--azul-claro);   }
+    .ic-laranja{ background: var(--laranja-claro); }
+    .ic-verm   { background: var(--vermelho-claro);}
+
+    /* ── Cards ── */
+    .card {
+      background: var(--branco);
+      border-radius: var(--radius);
+      box-shadow: var(--sombra);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card-accent {
+      border-left: 4px solid var(--verde);
+    }
+    .card-accent.azul   { border-color: var(--azul); }
+    .card-accent.laranja{ border-color: var(--laranja); }
+    .card-accent.verm   { border-color: var(--vermelho); }
+
+    /* ── Timeline Esqueci Remédio ── */
+    .timeline { list-style: none; }
+    .timeline li {
+      display: flex;
+      gap: 14px;
+      padding-bottom: 18px;
+      position: relative;
+    }
+    .timeline li:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 18px; top: 38px;
+      width: 2px; bottom: 0;
+      background: var(--cinza-borda);
+    }
+    .tl-dot {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+    }
+    .dot-ok   { background: var(--verde-claro);  color: var(--verde); }
+    .dot-warn { background: var(--laranja-claro); color: var(--laranja); }
+    .dot-stop { background: var(--vermelho-claro);color: var(--vermelho); }
+    .tl-body h3 { margin-bottom: 4px; }
+    .tl-body p  { font-size: 0.9rem; color: var(--cinza-medio); }
+
+    /* ── Efeitos Colaterais ── */
+    .efeito-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .efeito-card {
+      background: var(--branco);
+      border-radius: var(--radius-sm);
+      padding: 14px 12px;
+      box-shadow: var(--sombra);
+      text-align: center;
+    }
+    .efeito-emoji { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+    .efeito-card h3 { font-size: 0.9rem; margin-bottom: 4px; }
+    .efeito-card p  { font-size: 0.8rem; color: var(--cinza-medio); }
+    .badge-normal {
+      display: inline-block;
+      background: var(--verde-claro);
+      color: var(--verde);
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      margin-top: 6px;
+    }
+
+    /* ── Alerta Médico ── */
+    .alerta {
+      background: var(--vermelho-claro);
+      border: 1.5px solid #EF9A9A;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .alerta-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .alerta h3 { color: var(--vermelho); margin-bottom: 4px; }
+    .alerta p  { font-size: 0.88rem; }
+
+    /* ── Direitos / Benefícios ── */
+    .beneficio-card {
+      background: var(--branco);
+      border-radius: var(--radius);
+      box-shadow: var(--sombra);
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .beneficio-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--azul-claro);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .beneficio-card h3 { margin-bottom: 4px; }
+    .beneficio-card p  { font-size: 0.87rem; color: var(--cinza-medio); }
+
+    /* ── Contatos ── */
+    .contato-card {
+      background: var(--branco);
+      border-radius: var(--radius);
+      box-shadow: var(--sombra);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .contato-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .contato-header .ci {
+      font-size: 1.5rem;
+      width: 46px; height: 46px;
+      border-radius: 14px;
+      background: var(--verde-claro);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contato-info { display: flex; flex-direction: column; gap: 10px; }
+    .contato-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .contato-row .cr-icon {
+      font-size: 1rem;
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+    a.btn-ligue {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--verde);
+      color: var(--branco);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-top: 14px;
+      transition: background .2s;
+    }
+    a.btn-ligue:hover { background: #005C3A; }
+    a.btn-ligue.azul { background: var(--azul); }
+    a.btn-ligue.azul:hover { background: #0D47A1; }
+
+    /* ── Dica rápida ── */
+    .dica {
+      background: linear-gradient(135deg, #E8F5E9, #E3F2FD);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 12px;
+    }
+    .dica-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .dica p { font-size: 0.9rem; }
+
+    /* ── Accordion ── */
+    details {
+      background: var(--branco);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--sombra);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    summary {
+      padding: 14px 16px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      list-style: none;
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '＋';
+      margin-left: auto;
+      color: var(--cinza-medio);
+      font-size: 1.1rem;
+      transition: transform .25s;
+    }
+    details[open] summary::after { content: '－'; }
+    .details-body { padding: 0 16px 16px; font-size: 0.9rem; line-height: 1.7; color: var(--cinza-medio); }
+    .details-body p { margin-bottom: 8px; }
+    .details-body ul { padding-left: 16px; }
+    .details-body li { margin-bottom: 4px; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--cinza-escuro);
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+    footer strong { color: var(--branco); }
+    footer a { color: #90CAF9; }
+
+    /* ── Utilities ── */
+    .mb-8  { margin-bottom: 8px; }
+    .mb-14 { margin-bottom: 14px; }
+    .text-verde  { color: var(--verde); }
+    .text-verm   { color: var(--vermelho); }
+    .text-laranja{ color: var(--laranja); }
+    .small { font-size: 0.82rem; color: var(--cinza-medio); }
+    strong { font-weight: 700; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp .45s ease both; }
+    .delay-1 { animation-delay: .08s; }
+    .delay-2 { animation-delay: .16s; }
+    .delay-3 { animation-delay: .24s; }
+
+    /* ── Responsive fine-tuning ── */
+    @media (max-width: 360px) {
+      h1 { font-size: 1.35rem; }
+      .efeito-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="header fade-up">
+  <div class="container">
+    <div class="header-top">
+      <div class="logo">Viver Bem <span>HIV</span></div>
+      <div class="badge-sigiloso">🔒 Sigilo total</div>
+    </div>
+    <span class="hero-emoji">💚</span>
+    <h1>Você não está sozinho nessa jornada.</h1>
+    <p>Informações simples, claras e seguras para quem vive com HIV em Imperatriz-MA.</p>
+  </div>
+</header>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav-wrap fade-up delay-1">
+  <div class="nav-scroll">
+    <a class="nav-pill active" href="#remedio"><span class="ni">💊</span> Esqueci o remédio</a>
+    <a class="nav-pill" href="#efeitos"><span class="ni">😣</span> Efeitos colaterais</a>
+    <a class="nav-pill" href="#direitos"><span class="ni">📋</span> Meus direitos</a>
+    <a class="nav-pill" href="#contatos"><span class="ni">📍</span> Contatos</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ══════════ SEÇÃO 1 — ESQUECI O REMÉDIO ══════════ -->
+  <section id="remedio">
+    <div class="section-title fade-up">
+      <div class="section-icon ic-verde">💊</div>
+      <div>
+        <h2>Esqueci meu remédio</h2>
+        <p class="small">O que fazer agora?</p>
+      </div>
+    </div>
+
+    <div class="dica fade-up delay-1">
+      <span class="dica-icon">💡</span>
+      <p><strong>Regra de ouro:</strong> Nunca pare o tratamento por conta própria. O remédio antirretroviral (ARV) precisa ser tomado todo dia para funcionar.</p>
+    </div>
+
+    <ul class="timeline fade-up delay-2">
+      <li>
+        <div class="tl-dot dot-ok">✓</div>
+        <div class="tl-body">
+          <h3 class="text-verde">Lembrou logo? Tome agora!</h3>
+          <p>Se passaram poucas horas e você lembrou durante o dia, tome o remédio na hora que lembrar. Não espere a próxima dose.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tl-dot dot-warn">!</div>
+        <div class="tl-body">
+          <h3 class="text-laranja">Lembrou perto da próxima dose?</h3>
+          <p>Se já está quase na hora de tomar o próximo comprimido, <strong>pule a dose esquecida</strong> e tome apenas a que está chegando. Nunca tome dois de uma vez.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tl-dot dot-stop">✗</div>
+        <div class="tl-body">
+          <h3 class="text-verm">Esqueceu vários dias?</h3>
+          <p>Ligue para a UDT ou seu médico antes de retomar o remédio. Eles vão orientar você. Não reinicie sem orientação.</p>
+        </div>
+      </li>
+    </ul>
+
+    <details class="fade-up delay-3">
+      <summary>💬 Por que não posso parar de tomar?</summary>
+      <div class="details-body">
+        <p>O vírus do HIV se reproduz o tempo todo no nosso corpo. O remédio cria uma "barreira" que impede esse crescimento. Quando você para de tomar:</p>
+        <ul>
+          <li>O vírus volta a crescer rapidamente</li>
+          <li>O remédio pode parar de funcionar (resistência)</li>
+          <li>Fica mais difícil de tratar depois</li>
+        </ul>
+        <p style="margin-top:8px;">Tomar todo dia, mesmo sem sentir nada, é o que mantém você saudável. ✅</p>
+      </div>
+    </details>
+
+    <details class="fade-up delay-3">
+      <summary>⏰ Como não esquecer mais?</summary>
+      <div class="details-body">
+        <p>Dicas que funcionam:</p>
+        <ul>
+          <li>Coloque um alarme no celular com o nome do remédio</li>
+          <li>Deixe o remédio num lugar que você vê todo dia (perto da escova de dentes)</li>
+          <li>Peça para um familiar de confiança te lembrar</li>
+          <li>Use um porta-comprimidos com os dias da semana</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══════════ SEÇÃO 2 — EFEITOS COLATERAIS ══════════ -->
+  <section id="efeitos">
+    <div class="section-title fade-up">
+      <div class="section-icon ic-laranja">😣</div>
+      <div>
+        <h2>É normal sentir isso?</h2>
+        <p class="small">Efeitos colaterais comuns do tratamento</p>
+      </div>
+    </div>
+
+    <div class="card card-accent laranja mb-14 fade-up delay-1">
+      <p>Nos <strong>primeiros dias e semanas</strong> do tratamento, é comum sentir alguns desconfortos. O corpo está se acostumando. Isso tende a passar!</p>
+    </div>
+
+    <div class="efeito-grid fade-up delay-2">
+      <div class="efeito-card">
+        <span class="efeito-emoji">🤢</span>
+        <h3>Náusea / Enjoo</h3>
+        <p>Tomar o remédio com alimento leve pode ajudar.</p>
+        <span class="badge-normal">Normal no início</span>
+      </div>
+      <div class="efeito-card">
+        <span class="efeito-emoji">😵</span>
+        <h3>Tontura</h3>
+        <p>Tome à noite e deite logo. Costuma melhorar em 2-4 semanas.</p>
+        <span class="badge-normal">Normal no início</span>
+      </div>
+      <div class="efeito-card">
+        <span class="efeito-emoji">😴</span>
+        <h3>Sono / Cansaço</h3>
+        <p>Descanse bem. Converse com o médico se for muito forte.</p>
+        <span class="badge-normal">Normal no início</span>
+      </div>
+      <div class="efeito-card">
+        <span class="efeito-emoji">💩</span>
+        <h3>Diarreia</h3>
+        <p>Beba bastante água. Evite alimentos gordurosos.</p>
+        <span class="badge-normal">Pode acontecer</span>
+      </div>
+      <div class="efeito-card">
+        <span class="efeito-emoji">😰</span>
+        <h3>Sonhos estranhos</h3>
+        <p>Alguns remédios causam isso. É temporário.</p>
+        <span class="badge-normal">Normal no início</span>
+      </div>
+      <div class="efeito-card">
+        <span class="efeito-emoji">🦷</span>
+        <h3>Gosto amargo</h3>
+        <p>Beba água ou mastigue chiclete sem açúcar depois de tomar.</p>
+        <span class="badge-normal">Leve e passageiro</span>
+      </div>
+    </div>
+
+    <div class="alerta fade-up delay-3" style="margin-top:16px; margin-bottom:14px;">
+      <span class="alerta-icon">🚨</span>
+      <div>
+        <h3>Quando ir ao médico <u>imediatamente</u>:</h3>
+        <p>Manchas amarelas na pele ou olhos · Falta de ar · Inchaço no rosto ou garganta · Dor forte no peito · Coceira intensa com vermelhidão pelo corpo.</p>
+      </div>
+    </div>
+
+    <details class="fade-up delay-3">
+      <summary>🧠 Por que o remédio causa esses efeitos?</summary>
+      <div class="details-body">
+        <p>Os remédios para HIV são poderosos e agem em várias partes do corpo. Ao começar, o organismo precisa de um tempo para se adaptar — como quando você começa a tomar qualquer outro remédio forte.</p>
+        <p>Com o tempo, a maioria das pessoas não sente mais nada. Mas cada pessoa reage diferente. Por isso é importante conversar com seu médico.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══════════ SEÇÃO 3 — DIREITOS ══════════ -->
+  <section id="direitos">
+    <div class="section-title fade-up">
+      <div class="section-icon ic-azul">📋</div>
+      <div>
+        <h2>Meus Direitos e Ajuda</h2>
+        <p class="small">Benefícios que você pode ter direito</p>
+      </div>
+    </div>
+
+    <div class="card card-accent azul mb-14 fade-up delay-1">
+      <p>A lei protege você. Pessoas com HIV têm direitos garantidos no Brasil — e em Imperatriz existem serviços para ajudar. Conheça os principais:</p>
+    </div>
+
+    <div class="beneficio-card fade-up delay-1">
+      <div class="beneficio-icon">💊</div>
+      <div>
+        <h3>Remédio gratuito pelo SUS</h3>
+        <p>Todos os remédios antirretrovirais são fornecidos <strong>de graça</strong> pelo Sistema Único de Saúde (SUS). Você tem direito a isso. Retire na UDT.</p>
+      </div>
+    </div>
+
+    <div class="beneficio-card fade-up delay-2">
+      <div class="beneficio-icon">🏦</div>
+      <div>
+        <h3>BPC — Benefício de Prestação Continuada</h3>
+        <p>Se você não pode trabalhar por causa da doença, pode receber <strong>1 salário mínimo</strong> por mês do governo. Procure o CRAS mais próximo ou o INSS.</p>
+      </div>
+    </div>
+
+    <div class="beneficio-card fade-up delay-2">
+      <div class="beneficio-icon">🚌</div>
+      <div>
+        <h3>Auxílio-Transporte</h3>
+        <p>Você tem direito a passe livre ou ajuda de custo para ir às consultas e buscar o remédio. Pergunte na UDT como solicitar em Imperatriz.</p>
+      </div>
+    </div>
+
+    <div class="beneficio-card fade-up delay-3">
+      <div class="beneficio-icon">🔒</div>
+      <div>
+        <h3>Sigilo e Não-Discriminação</h3>
+        <p>Nenhum empregador pode demiti-lo por causa do HIV. Seu diagnóstico é <strong>sigiloso</strong>. Se sofrer discriminação, procure a Defensoria Pública.</p>
+      </div>
+    </div>
+
+    <div class="beneficio-card fade-up delay-3">
+      <div class="beneficio-icon">👶</div>
+      <div>
+        <h3>Proteção para grávidas</h3>
+        <p>Gestantes com HIV têm acompanhamento especial no pré-natal para proteger o bebê. O tratamento correto pode evitar a transmissão para o filho.</p>
+      </div>
+    </div>
+
+    <details class="fade-up delay-3">
+      <summary>📄 Como pedir o BPC?</summary>
+      <div class="details-body">
+        <p>Passos simples:</p>
+        <ul>
+          <li>1. Vá ao CRAS (Centro de Referência de Assistência Social) mais próximo</li>
+          <li>2. Leve RG, CPF, comprovante de renda da família</li>
+          <li>3. Será feita uma avaliação social e médica</li>
+          <li>4. Também pode solicitar pelo MEUS INSS (app) ou 135 (ligação gratuita)</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fade-up delay-3">
+      <summary>🏠 E se eu não tiver onde morar ou comer?</summary>
+      <div class="details-body">
+        <p>Procure o <strong>CRAS</strong> ou o <strong>CREAS</strong> de Imperatriz. Eles podem te ajudar com:</p>
+        <ul>
+          <li>Cesta básica de alimentos</li>
+          <li>Inscrição em programas habitacionais</li>
+          <li>Encaminhamento para albergues</li>
+          <li>Apoio psicossocial</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══════════ SEÇÃO 4 — CONTATOS ══════════ -->
+  <section id="contatos">
+    <div class="section-title fade-up">
+      <div class="section-icon ic-verde">📍</div>
+      <div>
+        <h2>Contatos em Imperatriz</h2>
+        <p class="small">Onde buscar ajuda na cidade</p>
+      </div>
+    </div>
+
+    <!-- UDT -->
+    <div class="contato-card fade-up delay-1">
+      <div class="contato-header">
+        <div class="ci">🏥</div>
+        <div>
+          <h3>UDT — Unidade de Doenças Transmissíveis</h3>
+          <p class="small">Principal referência para HIV em Imperatriz</p>
+        </div>
+      </div>
+      <div class="contato-info">
+        <div class="contato-row">
+          <div class="cr-icon">📍</div>
+          <span>Complexo de Saúde Pública — Av. Getúlio Vargas, s/n, Centro, Imperatriz-MA</span>
+        </div>
+        <div class="contato-row">
+          <div class="cr-icon">🕐</div>
+          <span>Segunda a sexta, das 7h às 17h</span>
+        </div>
+        <div class="contato-row">
+          <div class="cr-icon">ℹ️</div>
+          <span>Retira remédios, faz exames de CD4/carga viral e acompanhamento médico</span>
+        </div>
+      </div>
+      <a class="btn-ligue" href="tel:99981323226">
+        📞 Ligar para a UDT
+      </a>
+    </div>
+
+    <!-- SAE -->
+    <div class="contato-card fade-up delay-2">
+      <div class="contato-header">
+        <div class="ci" style="background: var(--azul-claro);">🩺</div>
+        <div>
+          <h3>SAE — Serviço de Atendimento Especializado</h3>
+          <p class="small">Acompanhamento clínico e psicossocial</p>
+        </div>
+      </div>
+      <div class="contato-info">
+        <div class="contato-row">
+          <div class="cr-icon">📍</div>
+          <span>Complexo de Saúde Pública — Imperatriz-MA</span>
+        </div>
+        <div class="contato-row">
+          <div class="cr-icon">ℹ️</div>
+          <span>Consultas médicas, acompanhamento psicológico e serviço social</span>
+        </div>
+      </div>
+      <a class="btn-ligue azul" href="tel:9833221900">
+        📞 Ligar para o SAE
+      </a>
+    </div>
+
+    <!-- CVT -->
+    <div class="contato-card fade-up delay-3">
+      <div class="contato-header">
+        <div class="ci" style="background: var(--laranja-claro);">🧪</div>
+        <div>
+          <h3>CVT — Centro de Testagem e Aconselhamento</h3>
+          <p class="small">Teste rápido e aconselhamento sigiloso</p>
+        </div>
+      </div>
+      <div class="contato-info">
+        <div class="contato-row">
+          <div class="cr-icon">ℹ️</div>
+          <span>Teste gratuito e sigiloso para HIV, Hepatite e Sífilis</span>
+        </div>
+        <div class="contato-row">
+          <div class="cr-icon">🕐</div>
+          <span>Sem agendamento, atendimento por ordem de chegada</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISQUE SAÚDE -->
+    <div class="contato-card fade-up delay-3">
+      <div class="contato-header">
+        <div class="ci" style="background: #F3E5F5;">📞</div>
+        <div>
+          <h3>Disque Saúde — 136</h3>
+          <p class="small">Ligação gratuita, 24 horas por dia</p>
+        </div>
+      </div>
+      <div class="contato-info">
+        <div class="contato-row">
+          <div class="cr-icon">ℹ️</div>
+          <span>Tire dúvidas sobre HIV, tratamento e direitos pelo telefone, de qualquer lugar do Brasil.</span>
+        </div>
+      </div>
+      <a class="btn-ligue" href="tel:136" style="background: #7B1FA2;">
+        📞 Ligar 136 — Gratuito
+      </a>
+    </div>
+
+    <div class="dica fade-up delay-3">
+      <span class="dica-icon">🔒</span>
+      <p>Todos os atendimentos são <strong>sigilosos</strong>. Ninguém vai revelar seu diagnóstico sem sua autorização.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <strong>Viver Bem — HIV em Imperatriz</strong><br/>
+  Informações baseadas nas diretrizes do <strong>Ministério da Saúde do Brasil</strong>.<br/>
+  Este site <em>não substitui</em> o atendimento médico presencial.<br/><br/>
+  <span>Dúvidas médicas? Ligue para o <a href="tel:136"><strong>136</strong></a> (gratuito).</span><br/><br/>
+  <span style="opacity:.5; font-size:.75rem;">Última atualização: 2025 · Uso gratuito e público</span>
+</footer>
+
+<script>
+  // ── Highlight nav pill based on scroll ──
+  const sections = document.querySelectorAll('section[id]');
+  const pills    = document.querySelectorAll('.nav-pill');
+
+  function onScroll() {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 90) current = s.id;
+    });
+    pills.forEach(p => {
+      p.classList.toggle('active', p.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ── Smooth pill click + close mobile menus ──
+  pills.forEach(p => {
+    p.addEventListener('click', () => {
+      pills.forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+    });
+  });
+
+  // ── Fade-up on scroll for lower elements ──
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.card, .beneficio-card, .contato-card, .efeito-card, .alerta, .dica, details, .timeline li').forEach(el => {
+      el.style.opacity  = '0';
+      el.style.transform = 'translateY(18px)';
+      el.style.transition = 'opacity .4s ease, transform .4s ease';
+      obs.observe(el);
+    });
+  }
+</script>
+</body>
+</html>
